@@ -1,0 +1,6 @@
+b  exact minimum sites  safe-count margin  forced-dot violation  flipped-dot margin
+99/100  6  4274999e-9  317772318e-9  1215067621e-9
+4/5  19  12993741e-9  26142841e-9  184827409e-9
+1/2  68  2257404e-9  2369380e-9  16540980e-9
+1/4  305  173209e-9  52001e-9  841608e-9
+1/10  1964  192e-9  9838e-9  20447e-9

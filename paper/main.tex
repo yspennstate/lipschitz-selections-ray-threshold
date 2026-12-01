@@ -1,0 +1,1124 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Lipschitz selections through a prescribed value on stars of many rays},pdfauthor={Yitzchak Shmalo}}
+
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dH}{d_{\mathrm H}}
+\newcommand{\fl}{^{\flat}}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+\raggedbottom
+
+\title[Lipschitz selections through a prescribed value on stars of many rays]{Lipschitz selections through a
+prescribed value on stars of many rays}
+\author{Yitzchak Shmalo}
+\date{30 November 2026}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{Primary 54C65; Secondary 52A20, 26A16}
+\keywords{Lipschitz selection, set-valued map, Hausdorff distance, prescribed value, spherical distance,
+star of rays}
+
+\begin{abstract}
+We find the exact length at which a $1$-Lipschitz set-valued map on a star of $n$ planar rays can fail to have a
+$1$-Lipschitz selection through a prescribed value. The maps scale along each ray, $F(ru)=rA_u$, with compact convex
+values in $\R^d$ that contain the origin. With three rays or fewer a selection always exists. With $n\ge4$ rays it
+exists whenever the prescribed value has length at most an explicit number $b_n$, which decreases like
+$\pi\sqrt{2/n}$. For values in $\R^3$ this is sharp, and the failing maps extend to the whole disk; so four rays can fail
+in space, although they never fail in the plane. A selection also exists when the rays leave an empty arc of length
+$2\arcsin|z_*|$, and this length is sharp. For values in the plane we bound the least failing number of rays within
+two, and an interval computation determines it at five lengths.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+A set-valued map $F$ from a metric space $(X,d_X)$ to the nonempty compact convex subsets of $\R^d$ is
+\emph{$L$-Lipschitz} if $\dH(F(x),F(y))\le L\,d_X(x,y)$ for all $x,y\in X$, where $\dH$ is the Hausdorff distance.
+A \emph{selection} of $F$ is a map $f$ with $f(x)\in F(x)$ for every $x$. The basic question of the theory is whether
+an $L$-Lipschitz map has a Lipschitz selection, and with which constant.
+
+On an interval the answer is classical. Chistyakov~\cite{Chistyakov1998} proved that a Lipschitz map of one real
+variable with compact values in a Banach space has a Lipschitz selection, and for compact convex values in $\R^d$ the
+metric selections of Baier and Farkhi~\cite[Section~5]{BaierFarkhi2013} keep the constant $L$ and pass through every
+point of the graph. On a general metric space a Lipschitz selection still exists for compact convex values in $\R^d$,
+but its constant depends on $d$; Fefferman and Shvartsman~\cite{FeffermanShvartsman2018} reduced the existence of a
+Lipschitz selection to subsets of at most $2^d$ points, again up to a factor that depends on $d$.
+For values in $\R^2$, Shvartsman~\cite{Shvartsman2023} gave geometric criteria that determine the optimal constant up
+to an absolute factor. Related approaches for low-dimensional values go through Lipschitz
+cores~\cite{Shvartsman2022}, and for half-plane values there are efficient algorithms~\cite{Shvartsman2025}. When every value is a single point, a selection is a map, and the question becomes the
+extension problem; for maps between Euclidean spaces Kirszbraun's theorem~\cite{Kirszbraun1934} keeps the constant
+exactly. This paper is about the constant itself: when does a set-valued map with constant $1$ have a selection
+with constant $1$ through a prescribed point of its graph?
+
+The simplest domains on which the answer is not given by the interval case are stars of rays in the plane. The planar
+stars paper~\cite{PlanarStars} studied them for maps whose values scale along each ray and lie in $\R^2$. It showed
+that four rays always admit a selection with the same constant through any prescribed point~\cite[Theorem~1]{PlanarStars},
+that five rays can fail once the prescribed point is long~\cite[Theorem~2]{PlanarStars}, and it asked for the
+smallest length at which five rays can fail~\cite[Section~6]{PlanarStars}. Here we take any number of rays and any
+dimension of the values, find the exact length at which $n$ rays begin to fail when the values lie in $\R^3$ or a higher
+dimensional space, and give bounds in the plane.
+
+\subsection{Setting}
+Directions in the plane are unit vectors $u\in S^1$, and $e(\theta)=(\cos\theta,\sin\theta)$. For a set $U\subset
+S^1$ of directions let
+\[
+X_U=\bigcup_{u\in U}\{ru:0\le r\le1\}\subset\R^2,
+\]
+with the Euclidean distance; when $U$ is finite with $n$ elements, $X_U$ is a \emph{star of $n$ rays}, and when
+$U=S^1$ it is the closed unit disk. A \emph{conical map} on $X_U$ is a map of the form
+\begin{equation}\label{eq:conical}
+F(ru)=rA_u\qquad(u\in U,\ 0\le r\le1),
+\end{equation}
+where each $A_u\subset\R^d$ is nonempty, compact and convex and contains $0$; it is well defined at the origin, where
+$F(0)=\{0\}$. We call $F$ \emph{admissible} if $\dH(F(x),F(y))\le|x-y|$ for all $x,y\in X_U$. Comparing $F(u)$ with
+$F(0)=\{0\}$ shows that every $A_u$ then lies in the closed unit ball $B$ of $\R^d$. A selection of the form
+$f(ru)=rz_u$ with $z_u\in A_u$ is called \emph{conical}. Throughout, $|\cdot|$ is the Euclidean norm, and a
+\emph{$1$-Lipschitz selection} means a selection $f$ with $|f(x)-f(y)|\le|x-y|$ for all $x,y$ in its domain.
+
+We prescribe the value at the end of a ray: a direction $u_0\in U$ and a point $z_*\in A_{u_0}$ are given, and we look
+for a $1$-Lipschitz selection with $f(u_0)=z_*$. For a conical selection this is the same as prescribing
+$f(r_0u_0)=r_0z_*$ at any radius $r_0\in(0,1]$, which is the form used in~\cite{PlanarStars}. The only number that
+matters is $b=|z_*|\in[0,1]$, the \emph{length} of the prescribed value.
+
+\begin{definition}\label{def:N}
+For $d\ge1$ and $0<b\le1$ let $N_d(b)$ be the least $n$ for which there are $n$ directions $U$, an admissible conical
+map $F$ on $X_U$ with values in $\R^d$, a direction $u_0\in U$ and a point $z_*\in A_{u_0}$ with $|z_*|=b$, such that
+$F$ has no $1$-Lipschitz selection $f$ on $X_U$ with $f(u_0)=z_*$. If there is no such $n$, put $N_d(b)=\infty$.
+\end{definition}
+
+The selection in Definition~\ref{def:N} is arbitrary, not necessarily conical. Since $\R^d$ embeds isometrically in
+$\R^{d+1}$, and a selection of the embedded map takes its values in $\R^d$, a configuration that fails in $\R^d$ also
+fails in $\R^{d+1}$; hence
+\begin{equation}\label{eq:monotone-d}
+N_{d+1}(b)\le N_d(b).
+\end{equation}
+In dimension one nothing fails, $N_1(b)=\infty$ (Remark~\ref{rem:dim1}). In the plane, the two results
+of~\cite{PlanarStars} say that $N_2(b)\ge5$ for every $b$ and that $N_2(b)=5$ when $b_*<b\le1$, where
+$b_*=0.9945424816\dots$ is the algebraic number of~\cite[Theorem~2]{PlanarStars}.
+
+\subsection{The threshold}
+Let $n\ge2$, and split $n+1$ as evenly as possible,
+\[
+\ell=\Bigl\lfloor\frac{n+1}{2}\Bigr\rfloor,\qquad s=\Bigl\lceil\frac{n+1}{2}\Bigr\rceil,\qquad \ell+s=n+1 .
+\]
+For $n\ge4$ the function
+\[
+\eta\longmapsto \ell\arccos\bigl(\eta^{1/\ell}\bigr)+s\arccos\bigl(\eta^{1/s}\bigr)
+\]
+decreases strictly and continuously from $(n+1)\pi/2>2\pi$ at $\eta=0$ to $0$ at $\eta=1$. Let $\eta_n\in(0,1)$ be the
+point where it equals $2\pi$, and put
+\begin{equation}\label{eq:bn}
+b_n=\sqrt{1-\eta_n^2}.
+\end{equation}
+The geometric meaning is the following. Lift the prescribed value $z_*$ to the point $(z_*,\sqrt{1-|z_*|^2})$ of the unit
+sphere; its last coordinate is the \emph{height} $\sqrt{1-b^2}$. Each time the selection passes to a neighbouring ray at
+angle $a$, the height can be forced to grow by the factor $1/\cos a$, and no more. The number $\eta_n$ is the
+smallest starting height for which $n$ rays cannot force the heights at the two ends of a cycle to be too far apart,
+and $b_n$ is the corresponding length.
+
+\begin{proposition}\label{prop:bn-intro}
+The numbers $b_n$ decrease strictly in $n$, and
+\[
+b_4^2=\frac{15\sqrt3-18}{8},\qquad b_n^2=1-\cos^{n+1}\Bigl(\frac{2\pi}{n+1}\Bigr)\ \ (n\text{ odd}),\qquad
+b_n^2=\frac{2\pi^2}{n}+O\bigl(n^{-2}\bigr).
+\]
+In particular $b_5=\sqrt{63}/8$, $b_7=\sqrt{15}/4$ and $b_{11}=\sqrt{3367}/64$.
+\end{proposition}
+
+Table~\ref{tab:bn} lists the first values. The proof is in Section~\ref{sec:threshold}.
+
+\begin{table}[tbp]
+\centering
+\begin{tabular}{@{}cll@{}}
+\toprule
+$n$ & $b_n$ & closed form\\
+\midrule
+$4$ & $0.998796908381$ & $\sqrt{(15\sqrt3-18)/8}$\\
+$5$ & $0.992156741649$ & $\sqrt{63}/8$\\
+$6$ & $0.982003063303$ & \\
+$7$ & $0.968245836552$ & $\sqrt{15}/4$\\
+$8$ & $0.953954204160$ & \\
+$9$ & $0.938024921075$ & $\sqrt{1-\cos^{10}(\pi/5)}$\\
+$10$ & $0.922685765479$ & \\
+$11$ & $0.906654004775$ & $\sqrt{3367}/64$\\
+$12$ & $0.891556599417$ & \\
+\bottomrule
+\end{tabular}
+\caption{The threshold $b_n$ of~\eqref{eq:bn} for $4\le n\le12$.}\label{tab:bn}
+\end{table}
+
+\subsection{Results}
+The first theorem is positive and holds in every dimension.
+
+\begin{mainthm}\label{thm:A}
+Let $U$ be a set of $n$ directions, let $F$ be an admissible conical map on $X_U$ with values in $\R^d$, and let
+$z_*\in A_{u_0}$. If $n\le3$, or if $n\ge4$ and $|z_*|\le b_n$, then there are points $z_u\in A_u$ with $z_{u_0}=z_*$
+such that $f(ru)=rz_u$ is a $1$-Lipschitz selection of $F$.
+\end{mainthm}
+
+For $n\le4$ and values in the plane, Theorem~\ref{thm:A} is weaker than~\cite[Theorem~1]{PlanarStars}, which allows
+every $z_*$ when $n=4$. In $\R^3$ this extra room disappears, and $b_n$ is exactly the length at which $n$ rays begin
+to fail.
+
+\begin{mainthm}\label{thm:B}
+Let $d\ge3$, $n\ge4$ and $b_n<b\le1$. There are $n$ directions $U$, an admissible conical map $F$ on $X_U$ whose values
+are centred segments $A_u=[-w_u,w_u]$ with $|w_u|\le b$, and a point $z_*\in A_{u_0}$ with $|z_*|=b$, such that no
+selection $f$ of $F$ with $f(u_0)=z_*$ is $1$-Lipschitz. In fact no map on a set of $n$ points, one on each ray, is such
+a selection. The same values extend to an admissible conical map on the whole closed unit disk, which therefore has no
+$1$-Lipschitz selection through $z_*$ either.
+\end{mainthm}
+
+\begin{corollary}\label{cor:N3}
+For $d\ge3$ and $0<b\le1$,
+\[
+N_d(b)=\min\{n\ge4:\ b_n<b\}.
+\]
+In particular $N_d(b)=4$ for $b_4<b\le1$, while $N_2(b)=5$ there.
+\end{corollary}
+
+So with long prescribed values, four rays never fail in the plane and can fail in space. The reason is visible in the
+proof. In both cases the selection is pushed from ray to ray, and on each step the Lipschitz condition leaves one
+admissible point; the obstruction needs the two ends of the cycle to point in opposite directions. In $\R^3$ the
+direction of the value can turn about an axis at every step, and a chain of steps can always reach the antipode
+(Lemma~\ref{lem:chain}); in the plane each step can only turn left or right, and the turns do not add up to the
+antipode as efficiently.
+
+The third theorem gives a criterion that does not depend on the number of rays.
+
+\begin{mainthm}\label{thm:C}
+\begin{enumerate}
+\item[(a)] Let $U\subset S^1$ be any set of directions, finite or not, and let $F$ be an admissible conical map on
+$X_U$ with values in $\R^d$. If some open arc of $S^1$ of length at least $2\arcsin|z_*|$ contains no direction of $U$,
+then $F$ has a conical $1$-Lipschitz selection with $f(u_0)=z_*$.
+\item[(b)] The length $2\arcsin|z_*|$ cannot be decreased, already for values in $\R^2$: for every $b\in(0,1]$ and every
+$D\in(0,2\arcsin b)$ there are finitely many directions whose largest empty open arc has length $D$, an admissible conical
+map on them with values in $\R^2$, and $z_*$ with $|z_*|=b$, such that no $1$-Lipschitz selection passes through $z_*$.
+\end{enumerate}
+\end{mainthm}
+
+The last theorem concerns values in the plane. For $y>4$ put
+\begin{equation}\label{eq:G}
+G(y)=\cos^y\Bigl(\frac{2\pi}{y}\Bigr).
+\end{equation}
+It increases from $0$ to $1$ on $(4,\infty)$ (Lemma~\ref{lem:G}). For $0<b<1$ let $x=x(b)>4$ be the solution of
+$G(x)=1-b^2$, and put $x(1)=4$.
+
+\begin{mainthm}\label{thm:D}
+Let $0<b\le1$.
+\begin{enumerate}
+\item If $n\ge5$ is odd and $b^2>1-G(n)$, then the regular star of $n$ rays carries an admissible conical map with
+values in $\R^2$ and no $1$-Lipschitz selection through a prescribed value of length $b$.
+\item $\lfloor x\rfloor\le N_3(b)\le N_2(b)\le$ the least odd integer greater than $x$. In particular
+$0\le N_2(b)-N_3(b)\le2$.
+\item $x(b)=2\pi^2/b^2-\pi^2+O(b^2)$ as $b\to0$.
+\item If $n\ge5$ is odd and $1-G(n)<b^2\le b_{n-1}^2$, then $N_2(b)=N_3(b)=n$. This interval of $b^2$ is nonempty for
+every odd $n\ge5$.
+\item $N_2(b)=N_3(b)=n$ for $(b,n)=(99/100,\,6)$, $(4/5,\,19)$, $(1/2,\,68)$, $(1/4,\,305)$ and $(1/10,\,1964)$.
+\end{enumerate}
+\end{mainthm}
+
+Part~(5) rests on five explicit configurations whose required inequalities are checked in exact interval arithmetic;
+the hypotheses that are checked, and how, are listed in Section~\ref{sec:cert}. The value $n=6$ at $b=99/100$ is even,
+so it is not given by part~(4), and the configuration that attains it is not regular.
+
+For the first open question of~\cite[Section~6]{PlanarStars}, the smallest length at which five planar rays can fail,
+Theorems~\ref{thm:A} and~\ref{thm:B} give the following. The infimum of the lengths at which five planar rays can fail
+lies in $[b_5,b_*]=[\sqrt{63}/8,\,0.99454\dots]$, and for values in $\R^3$ five rays can fail exactly at the lengths greater
+than $\sqrt{63}/8=0.99216\dots$, so there the infimum is $\sqrt{63}/8$ and it is not attained.
+
+\subsection{How the proofs work}
+All proofs use the lift of~\cite{PlanarStars}: a point $z$ of the unit ball $B\subset\R^d$ goes to the point
+$P(z)=(z,\sqrt{1-|z|^2})$ of the upper hemisphere of $S^d$. For a conical selection, the Lipschitz condition between
+two rays at all radii is equivalent to one inequality, that the spherical distance between the two lifts is at most the
+angle between the rays (Corollary~\ref{cor:pairs}). Choosing the points ray by ray from $z_*$ and going around the
+circle, the only inequality that can fail is the one that closes the cycle. The new tool for many rays is a
+bookkeeping of heights: going to a ray at angle $a$ multiplies the height by at least $1/\cos a$
+(Lemma~\ref{lem:cost}), so the logarithm of the height grows at least by $-\log\cos a$ per step. Theorem~\ref{thm:A}
+splits the circle at a point where the two directions of growth have paid the same total, and Jensen's inequality for
+the concave function $y\mapsto\arccos(e^{-y})$ shows that this total is enough to close the cycle as soon as the
+starting height is at least $\eta_n$. For Theorems~\ref{thm:B}, \ref{thm:C}(b) and~\ref{thm:D} we build configurations in
+which every step is forced, by making each value a segment whose endpoint is the foot of a perpendicular
+(Lemma~\ref{lem:project}); Proposition~\ref{prop:twobranch} turns the failure into two inequalities between the two
+terminal points. In $\R^3$ the terminal directions can be made antipodal (Lemma~\ref{lem:chain}), and the
+equal-cost split of Theorem~\ref{thm:A} is exactly the configuration that fails.
+
+\subsection{Organisation}
+Section~\ref{sec:prelim} collects the lift, the edge rule and the height bound, with proofs adapted
+from~\cite{PlanarStars} to values in $\R^d$, and a lemma on going around a cycle with a flip.
+Section~\ref{sec:threshold} studies $b_n$ and proves Proposition~\ref{prop:bn-intro}. Section~\ref{sec:A} proves
+Theorem~\ref{thm:A}. Section~\ref{sec:forced} builds forced configurations and proves Theorem~\ref{thm:B} and
+Corollary~\ref{cor:N3}. Section~\ref{sec:arc} proves Theorem~\ref{thm:C}, Section~\ref{sec:plane} proves
+Theorem~\ref{thm:D}, and Section~\ref{sec:cert} describes the interval computation behind Theorem~\ref{thm:D}(5).
+Section~\ref{sec:remarks} contains remarks and open questions. The symbols are listed in
+Appendix~\ref{app:symbols}.
+
+\section{The lift, the edge rule and the height bound}\label{sec:prelim}
+
+Throughout, $F$ is an admissible conical map on $X_U$ with values in $\R^d$, so every $A_u$ lies in the closed unit ball
+$B$. For $z\in B$ put
+\[
+h(z)=\sqrt{1-|z|^2},\qquad P(z)=(z,h(z))\in S^d\subset\R^d\times\R .
+\]
+We call $h(z)$ the \emph{height} of $z$ and $P(z)$ its \emph{lift}. Let $\nu=(0,\dots,0,1)$ be the north pole, so
+$P(0)=\nu$ and $P(z)\cdot\nu=h(z)$. Write $\sigma(p,q)=\arccos(p\cdot q)\in[0,\pi]$ for the spherical distance on
+$S^d$, and $\angle(u,w)\in[0,\pi]$ for the angle between directions $u,w\in S^1$. Since $P(z)\cdot\nu=h(z)$,
+\begin{equation}\label{eq:pole}
+\sigma(P(z),\nu)=\arccos h(z)=\arcsin|z|\le\frac\pi2 .
+\end{equation}
+Let $\flat$ denote the reflection $(x,t)\mapsto(-x,t)$ of $\R^d\times\R$. It is an isometry of $S^d$, it is its own
+inverse, and $P(-z)=P(z)\fl$.
+
+\begin{lemma}[{\cite[Lemma~3]{PlanarStars}}]\label{lem:identity}
+For unit vectors $u,w\in\R^2$, points $z,z'\in B$ and $r,s\ge0$,
+\[
+|ru-sw|^2-|rz-sz'|^2=\bigl(rh(z)-sh(z')\bigr)^2+2rs\bigl(P(z)\cdot P(z')-u\cdot w\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Expand both squares. The left side equals $r^2(1-|z|^2)+s^2(1-|z'|^2)+2rs(z\cdot z'-u\cdot w)$. Replace $1-|z|^2$ by
+$h(z)^2$, $1-|z'|^2$ by $h(z')^2$, and $z\cdot z'$ by $P(z)\cdot P(z')-h(z)h(z')$.
+\end{proof}
+
+\begin{corollary}\label{cor:pairs}
+If $z_u\in A_u$ for $u\in U$ and $\sigma(P(z_u),P(z_{u'}))\le\angle(u,u')$ for all $u,u'\in U$, then $f(ru)=rz_u$ is
+a $1$-Lipschitz selection of $F$.
+\end{corollary}
+
+\begin{proof}
+Both angles lie in $[0,\pi]$, where the cosine decreases, so the hypothesis says $P(z_u)\cdot P(z_{u'})\ge u\cdot u'$.
+By Lemma~\ref{lem:identity} the right side of the identity is then nonnegative, that is $|rz_u-sz_{u'}|\le|ru-su'|$
+for all $r,s\ge0$. For $u=u'$ this reads $|r-s|\,|z_u|\le|r-s|$, which holds because $z_u\in B$.
+\end{proof}
+
+The converse also holds~\cite[Section~2]{PlanarStars}, but we do not need it. The next lemma gives the Hausdorff
+condition for centred segments.
+
+\begin{lemma}[{\cite[Lemma~5]{PlanarStars}}]\label{lem:segments}
+Let $w,w'\in B$ and let $\omega,\omega'\in\R^2$ be unit vectors. If $\max\bigl(P(w)\cdot P(w'),\,P(w)\cdot
+P(-w')\bigr)\ge\omega\cdot\omega'$, then
+\[
+\dH\bigl(r[-w,w],\,s[-w',w']\bigr)\le|r\omega-s\omega'|\qquad\text{for all }r,s\ge0 .
+\]
+\end{lemma}
+
+\begin{proof}
+The distance from a point to the convex set $s[-w',w']$ is a convex function of the point, so its largest value on the
+segment $r[-w,w]$ is attained at an endpoint $\pm rw$; by symmetry both endpoints give the same value. Choose the sign
+$\epsilon\in\{1,-1\}$ for which $P(w)\cdot P(\epsilon w')\ge\omega\cdot\omega'$. Since $h(\epsilon w')=h(w')$,
+Lemma~\ref{lem:identity} gives $|rw-s\epsilon w'|\le|r\omega-s\omega'|$, so the distance from $rw$ to $s[-w',w']$ is at
+most $|r\omega-s\omega'|$. Exchanging the roles of the two segments bounds the other half of the Hausdorff distance.
+\end{proof}
+
+Order the directions of a finite set $U$ cyclically, $u_1,\dots,u_n$, and call the angles $\theta_1,\dots,\theta_n$
+from each direction to the next, counterclockwise, the \emph{gaps}; they are positive and sum to $2\pi$. The angle
+$\angle(u_i,u_j)$ is the sum of the gaps along the shorter of the two arcs from $u_i$ to $u_j$. By the triangle
+inequality for $\sigma$, the hypothesis of Corollary~\ref{cor:pairs} follows from the \emph{consecutive conditions}
+\begin{equation}\label{eq:consecutive}
+\sigma\bigl(P(z_{u_i}),P(z_{u_{i+1}})\bigr)\le\theta_i\qquad(i=1,\dots,n,\ u_{n+1}=u_1).
+\end{equation}
+By~\eqref{eq:pole}, a gap $\theta\ge\pi/2$ satisfies~\eqref{eq:consecutive} whenever one of its two points is $0$.
+
+In the constructions of Section~\ref{sec:forced} the values are centred segments, and the lifts of their endpoints
+can only be compared after one of them is flipped. The next lemma replaces~\eqref{eq:consecutive} in that case.
+
+\begin{lemma}\label{lem:flip}
+Let $u_1,\dots,u_n$ be in cyclic order with gaps $\theta_1,\dots,\theta_n$, and let $Q_1,\dots,Q_n\in S^d$ satisfy
+\[
+\sigma(Q_i,Q_{i+1})\le\theta_i\ \ (1\le i\le n-1),\qquad \sigma(Q_n,Q_1\fl)\le\theta_n .
+\]
+Then $\min\bigl(\sigma(Q_i,Q_j),\,\sigma(Q_i,Q_j\fl)\bigr)\le\angle(u_i,u_j)$ for all $i,j$.
+\end{lemma}
+
+\begin{proof}
+Let $i<j$. If the shorter arc from $u_i$ to $u_j$ is the counterclockwise one, it consists of the gaps
+$\theta_i,\dots,\theta_{j-1}$, and the triangle inequality along $Q_i,Q_{i+1},\dots,Q_j$ gives $\sigma(Q_i,Q_j)\le
+\angle(u_i,u_j)$. Otherwise it consists of the gaps $\theta_j,\dots,\theta_n,\theta_1,\dots,\theta_{i-1}$. Follow
+the path $Q_j,Q_{j+1},\dots,Q_n,Q_1\fl,Q_2\fl,\dots,Q_i\fl$. Its steps before the seam are at most the corresponding
+gaps by hypothesis; the step from $Q_n$ to $Q_1\fl$ is at most $\theta_n$; and the steps after it satisfy
+$\sigma(Q_k\fl,Q_{k+1}\fl)=\sigma(Q_k,Q_{k+1})\le\theta_k$, because $\flat$ is an isometry. The triangle inequality
+gives $\sigma(Q_j,Q_i\fl)\le\angle(u_i,u_j)$, and $\sigma(Q_i,Q_j\fl)=\sigma(Q_j,Q_i\fl)$ since $\flat$ is an
+isometric involution.
+\end{proof}
+
+The edge rule chooses a point on the next ray. It is~\cite[Lemma~6]{PlanarStars}; the proof there uses only that the
+values are convex and contain $0$, and it applies without change to values in $\R^d$. We include it because the
+height inequality in part~(2) is the basis of everything that follows.
+
+\begin{lemma}[edge rule]\label{lem:edge}
+Let $u,w\in U$ with $a=\angle(u,w)$, and let $z\in A_u$ have height $h=h(z)>0$.
+\begin{enumerate}
+\item If $\arccos h\le a$, then $z'=0\in A_w$ satisfies $\sigma(P(z),P(z'))\le a$.
+\item If $\arccos h>a$, then $a<\pi/2$, and there is $z'\in A_w$ with
+\begin{equation}\label{eq:rule}
+P(z)\cdot P(z')=\cos a,\qquad h\le h(z')\cos a,\qquad h(z')<1 .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) is~\eqref{eq:pole}. In part~(2), $h<\cos a$ and $h>0$ give $a<\pi/2$.
+
+First, $\operatorname{dist}(tz,A_w)\le|tu-w|$ for every $t\ge0$. For $t\le1$ this follows from $\dH(F(tu),F(w))\le
+|tu-w|$, because $tz\in F(tu)$. For $t>1$ apply admissibility at the points $u$ and $w/t$ to get
+$\operatorname{dist}(z,A_w/t)\le|u-w/t|$, and multiply by $t$.
+
+Next, let $y(t)$ be the nearest point of $A_w$ to $tz$; it depends continuously on $t$, and $y(0)=0$. The function
+$t\mapsto th-h(y(t))$ is continuous, equals $-1$ at $t=0$, and is positive for $t>1/h$, so it vanishes at some $t_0>0$.
+Put $y=y(t_0)$. Lemma~\ref{lem:identity} with $r=t_0$ and $s=1$, together with the first step, gives
+\[
+0\le|t_0u-w|^2-|t_0z-y|^2=2t_0\bigl(P(z)\cdot P(y)-\cos a\bigr),
+\]
+so $P(z)\cdot P(y)\ge\cos a$. Since $P(z)\cdot\nu=h<\cos a$, the point $y$ is not $0$.
+
+Finally, the segment $[0,y]$ lies in $A_w$. Put $\hat e=y/|y|$ and let $\zeta_y\in(0,\pi/2]$ satisfy $\sin \zeta_y=|y|$. For
+$0\le \zeta\le \zeta_y$ the point $\hat e\sin \zeta$ lies on the segment, and its lift is $(\hat e\sin \zeta,\cos \zeta)$. The function
+$\psi(\zeta)=P(z)\cdot P(\hat e\sin \zeta)=(z\cdot\hat e)\sin \zeta+h\cos \zeta$ satisfies $\psi(0)=h<\cos a\le\psi(\zeta_y)$. Let $\zeta_1$ be
+the first point of $(0,\zeta_y]$ with $\psi(\zeta_1)=\cos a$; then $\psi'(\zeta_1)\ge0$. Since $\psi'(\zeta)=(z\cdot\hat e)\cos \zeta-h\sin \zeta$,
+\[
+\psi(\zeta)\cos \zeta-\psi'(\zeta)\sin \zeta=(z\cdot\hat e)\sin \zeta\cos \zeta+h\cos^2\zeta-(z\cdot\hat e)\cos \zeta\sin \zeta+h\sin^2\zeta=h
+\]
+for every $\zeta$, hence $h=\cos a\cos \zeta_1-\psi'(\zeta_1)\sin \zeta_1\le\cos a\cos \zeta_1$. The point
+$z'=\hat e\sin \zeta_1$ has $h(z')=\cos \zeta_1<1$ and satisfies~\eqref{eq:rule}.
+\end{proof}
+
+Let $u_0,u_1,\dots,u_k$ be consecutive directions of $U$ (in either orientation), and let $a_i$ be the gap between
+$u_{i-1}$ and $u_i$, measured along the arc traversed in the chosen orientation. Let $z\in A_{u_0}$ with $h(z)>0$.
+\emph{Growing from $z$} along $u_0,\dots,u_k$ means choosing $z_0=z$ and then, for $i=1,\dots,k$, $z_i=0$ if $z_{i-1}=0$,
+or $a_i\ge\pi/2$, or $\arccos h(z_{i-1})\le a_i$; otherwise $a_i<\pi/2$, so $a_i=\angle(u_{i-1},u_i)$, and $z_i$ is the
+point of part~(2) of Lemma~\ref{lem:edge}. By~\eqref{eq:pole} and~\eqref{eq:rule}, every gap along the way
+satisfies~\eqref{eq:consecutive}. The heights along such a chain grow at a
+definite rate. To express it, let
+\[
+\lambda(a)=-\log\cos a\quad(0\le a<\pi/2),\qquad \lambda(a)=+\infty\quad(a\ge\pi/2).
+\]
+
+\begin{lemma}[height bound]\label{lem:cost}
+If $z_0,\dots,z_k$ are obtained by growing from $z_0$ with $h(z_0)>0$, then
+\[
+h(z_k)\ge\min\Bigl(1,\ h(z_0)\exp\sum_{i=1}^k\lambda(a_i)\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+By induction on $k$; the case $k=0$ is trivial. If $z_k=0$, then $h(z_k)=1$. Otherwise part~(2) of
+Lemma~\ref{lem:edge} was used, $a_k<\pi/2$, and $h(z_k)\ge h(z_{k-1})/\cos a_k=h(z_{k-1})e^{\lambda(a_k)}$. By the
+induction hypothesis this is at least $\min(e^{\lambda(a_k)},\,h(z_0)\exp\sum_{i\le k}\lambda(a_i))$, which is at
+least the claimed minimum because $e^{\lambda(a_k)}\ge1$.
+\end{proof}
+
+\begin{remark}\label{rem:dim1}
+In dimension one every admissible conical map has a $1$-Lipschitz selection through every $z_*\in A_{u_0}$, for every
+set $U$. Write $A_u=[-p_u,q_u]$ with $p_u,q_u\ge0$, and let $f(ru)=r\,c_u$ with
+$c_u=\max(-p_u,\min(z_*,q_u))$, the point of $A_u$ nearest to $z_*$. Then $c_{u_0}=z_*$, and
+$rc_u=\max(-rp_u,\min(rz_*,rq_u))$. The map $(x,\mathrm{lo},\mathrm{hi})\mapsto\max(\mathrm{lo},\min(x,\mathrm{hi}))$
+is $1$-Lipschitz for the maximum norm, so $|rc_u-sc_{u'}|$ is at most the largest of $|r-s|\,|z_*|$,
+$|rp_u-sp_{u'}|$ and $|rq_u-sq_{u'}|$. The first is at most $|r-s|\le|ru-su'|$, and the other two are at most
+$\dH(F(ru),F(su'))\le|ru-su'|$, since the Hausdorff distance between two intervals is the larger of the distances
+between their left ends and between their right ends. Hence $N_1(b)=\infty$.
+\end{remark}
+
+\section{Properties of the threshold}\label{sec:threshold}
+
+We rewrite the equation for $\eta_n$ in a form adapted to Jensen's inequality. Let
+\[
+g(y)=\arccos\bigl(e^{-y}\bigr)\qquad(y\ge0),
+\]
+the inverse of $\lambda$ on $[0,\pi/2)$. For $C\ge0$ and $t>0$ put $\varphi_C(t)=t\,g(C/t)$, and for $n\ge2$
+\[
+\Psi_n(C)=\varphi_C(\ell)+\varphi_C(s),\qquad \ell=\Bigl\lfloor\frac{n+1}{2}\Bigr\rfloor,\ s=\Bigl\lceil\frac{n+1}{2}\Bigr\rceil .
+\]
+With $\eta=e^{-C}$ we have $\ell\arccos(\eta^{1/\ell})=\varphi_C(\ell)$, and the same for $s$, so $\eta_n=e^{-C_n}$, where
+$C_n>0$ is the solution of $\Psi_n(C_n)=2\pi$.
+
+\begin{lemma}\label{lem:g}
+\begin{enumerate}
+\item $g$ is increasing and strictly concave on $[0,\infty)$, with $g(0)=0$ and $g<\pi/2$.
+\item For fixed $C>0$, the function $t\mapsto\varphi_C(t)$ is strictly increasing and strictly concave on $(0,\infty)$.
+\item For fixed $n$, $\Psi_n$ is continuous and strictly increasing on $[0,\infty)$, with $\Psi_n(0)=0$ and
+$\Psi_n(C)<(n+1)\pi/2$. In particular, for $n\ge4$ the solution $C_n$ of $\Psi_n(C_n)=2\pi$ exists and is unique, and
+for $n\le3$ we have $\Psi_n(C)<2\pi$ for all $C$.
+\item If $k\ge1$ and $x_1,\dots,x_k\in[0,\pi/2)$ satisfy $\sum_i\lambda(x_i)=C$, then $\sum_ix_i\le\varphi_C(k)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) With $c=e^{-y}\in(0,1]$, $g'(y)=c/\sqrt{1-c^2}$, which is positive and decreases as $y$ increases, since $c$
+decreases and $c/\sqrt{1-c^2}$ is increasing in $c$.
+
+(2) Write $y=C/t$. Then $\varphi_C'(t)=g(y)-yg'(y)$, which is positive because $g$ is strictly concave with $g(0)=0$
+(the tangent line at $y$ meets the vertical axis above $g(0)$). Moreover $\varphi_C''(t)=y^2g''(y)/t<0$.
+
+(3) $\partial\Psi_n/\partial C=g'(C/\ell)+g'(C/s)>0$, $\Psi_n(0)=0$, and $\Psi_n<(\ell+s)\pi/2=(n+1)\pi/2$ by~(1). For
+$n\ge4$, $\Psi_n(C)\to(n+1)\pi/2>2\pi$ as $C\to\infty$. For $n\le3$, $(n+1)\pi/2\le2\pi$.
+
+(4) $x_i=g(\lambda(x_i))$, and Jensen's inequality for the concave function $g$ gives $\sum_ig(\lambda(x_i))\le
+k\,g(C/k)$.
+\end{proof}
+
+\begin{lemma}\label{lem:G}
+The function $G(y)=\cos^y(2\pi/y)$ is continuous and strictly increasing on $(4,\infty)$, with $G(y)\to0$ as $y\to4$
+and $G(y)\to1$ as $y\to\infty$. Moreover $1-G(y)=2\pi^2/y+O(y^{-2})$.
+\end{lemma}
+
+\begin{proof}
+With $v=2\pi/y\in(0,\pi/2)$ we have $\log G(y)=2\pi\,\frac{\log\cos v}{v}$. The derivative of $(\log\cos v)/v$ is
+$-(v\tan v+\log\cos v)/v^2$, and $v\tan v+\log\cos v$ vanishes at $v=0$ and has derivative $v/\cos^2v>0$; so
+$(\log\cos v)/v$ is decreasing in $v$, and $G$ is increasing in $y$. The limits are clear. Finally
+$\log\cos v=-v^2/2+O(v^4)$, so $\log G(y)=-2\pi^2/y+O(y^{-3})$.
+\end{proof}
+
+\begin{lemma}\label{lem:Gcompare}
+For every $n\ge4$, $b_n^2\ge1-G(n+1)$, with equality exactly when $n$ is odd.
+\end{lemma}
+
+\begin{proof}
+Put $m=(n+1)/2$. Since $\ell+s=2m$ and $\varphi_C$ is concave, $\Psi_n(C)\le2\varphi_C(m)$, with equality if and only
+if $\ell=s$, that is, $n$ odd. Let $C'$ solve $2\varphi_{C'}(m)=2\pi$, that is $g(C'/m)=\pi/m$, or
+$e^{-C'/m}=\cos(2\pi/(n+1))$. Then $2\varphi_{C_n}(m)\ge\Psi_n(C_n)=2\pi=2\varphi_{C'}(m)$, and since $\varphi_C(m)$ is
+increasing in $C$, $C_n\ge C'$, with equality if and only if $n$ is odd. Hence
+$\eta_n^2=e^{-2C_n}\le e^{-2C'}=\cos^{2m}(2\pi/(n+1))=G(n+1)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:bn-intro}]
+\emph{Monotonicity.} Passing from $n$ to $n+1$ raises one of $\ell,s$ by one and keeps the other. Since $\varphi_C$
+is strictly increasing in $t$, $\Psi_{n+1}(C)>\Psi_n(C)$ for $C>0$, so $C_{n+1}<C_n$ by Lemma~\ref{lem:g}(3). Thus
+$\eta_n=e^{-C_n}$ increases and $b_n$ decreases strictly.
+
+\emph{Odd $n$.} This is the equality case of Lemma~\ref{lem:Gcompare}: $b_n^2=1-\cos^{n+1}(2\pi/(n+1))$. For $n=5$,
+$7$ and $11$ the cosines are $1/2$, $1/\sqrt2$ and $\sqrt3/2$, which give $63/64$, $15/16$ and $3367/4096$.
+
+\emph{$n=4$.} Here $\ell=2$, $s=3$. Let $\alpha=\arccos(\eta_4^{1/2})$ and $\beta=\arccos(\eta_4^{1/3})$, so that
+$2\alpha+3\beta=2\pi$ and $\cos^2\alpha=\cos^3\beta=\eta_4$. Put $y=\cos\beta$. From $\alpha=\pi-3\beta/2$ we get
+$\cos^2\alpha=\cos^2(3\beta/2)=(1+\cos3\beta)/2=(1+4y^3-3y)/2$, and this equals $y^3$; hence $2y^3-3y+1=0$, that is
+$(y-1)(2y^2+2y-1)=0$. Since $0<y<1$, $y=(\sqrt3-1)/2$ and $\eta_4=y^3=(3\sqrt3-5)/4$. Then
+$b_4^2=1-\eta_4^2=1-(52-30\sqrt3)/16=(15\sqrt3-18)/8$.
+
+\emph{Asymptotics.} For even $n$, $b_n<b_{n-1}$ and $b_{n-1}^2=1-G(n)$. Together with Lemma~\ref{lem:Gcompare},
+$1-G(n+1)\le b_n^2\le1-G(n)$ for every $n\ge5$, and Lemma~\ref{lem:G} gives $b_n^2=2\pi^2/n+O(n^{-2})$.
+\end{proof}
+
+\begin{example}\label{ex:n4}
+For $n=4$, $\eta_4=0.0490381\dots$, $\alpha=77.21^\circ$ and $\beta=68.53^\circ$, so that $2\alpha+3\beta=360^\circ$. The
+configuration of Theorem~\ref{thm:B} for four rays has rays at $-\alpha$, $0$, $\beta$, $2\beta$, and the remaining gap,
+from $2\beta$ round to $-\alpha$, is $\alpha+\beta=145.74^\circ$.
+\end{example}
+
+\section{Proof of Theorem~\ref{thm:A}}\label{sec:A}
+
+The idea is to grow the selection from $z_*$ in both directions round the circle, using the edge rule at each ray.
+By the height bound (Lemma~\ref{lem:cost}) every step of angle $a$ costs at most $\lambda(a)=-\log\cos a$ in the
+logarithm of the height. We stop the two branches at an angle where their total costs are equal, and Jensen's inequality
+(Lemma~\ref{lem:g}) shows that when $b\le b_n$ the two branches arrive with heights large enough to be joined across the
+remaining gap.
+
+If $z_*=0$, the zero selection works, and if $n=1$, $f(ru_0)=rz_*$ works. Assume $n\ge2$ and first $0<|z_*|<1$, so
+that $h_0=h(z_*)\in(0,1)$; put $H=-\log h_0>0$.
+
+Measure angles counterclockwise from $u_0$: the directions are $u_0=e(\tau_0),e(\tau_1),\dots,e(\tau_{n-1})$ with
+$0=\tau_0<\tau_1<\dots<\tau_{n-1}<\tau_n=2\pi$, and the gaps are $\theta_i=\tau_i-\tau_{i-1}$ for $i=1,\dots,n$. We
+measure the price of each piece of the circle by the truncated function
+\[
+\lambda_H(x)=\min\bigl(\lambda(x),H\bigr)\quad(0\le x<\pi/2),\qquad \lambda_H(x)=H\quad(x\ge\pi/2),
+\]
+which is continuous, nondecreasing, and vanishes at $0$. For $\tau\in[0,2\pi]$ let $i(\tau)=\max\{i:\tau_i\le\tau\}$
+and $i'(\tau)=\min\{i:\tau_i\ge\tau\}$, and define
+\[
+R(\tau)=\sum_{i\le i(\tau)}\lambda_H(\theta_i)+\lambda_H\bigl(\tau-\tau_{i(\tau)}\bigr),\qquad
+L(\tau)=\sum_{i>i'(\tau)}\lambda_H(\theta_i)+\lambda_H\bigl(\tau_{i'(\tau)}-\tau\bigr).
+\]
+Here $R(\tau)$ is the price of going counterclockwise from $u_0$ to the angle $\tau$, and $L(\tau)$ the price of going
+clockwise from $u_0=e(2\pi)$ back to $\tau$. Both are continuous, because $\lambda_H(0)=0$; $R$ is nondecreasing with
+$R(0)=0$, and $L$ is nonincreasing with $L(2\pi)=0$. By the intermediate value theorem there is $\tau^*\in[0,2\pi]$
+with $R(\tau^*)=L(\tau^*)$; call this common value $C$. Since $R(0)=0<L(0)$ and $R(2\pi)>0=L(2\pi)$, in fact
+$0<\tau^*<2\pi$. Let $j=i(\tau^*)\in\{0,\dots,n-1\}$ and
+\[
+x_R=\tau^*-\tau_j,\qquad x_L=\tau_{j+1}-\tau^*,\qquad x_R+x_L=\theta_{j+1},
+\]
+so that $0\le x_R<\theta_{j+1}$ and $0<x_L\le\theta_{j+1}$. Then $R(\tau^*)=\sum_{i\le j}\lambda_H(\theta_i)+
+\lambda_H(x_R)$ and $L(\tau^*)=\sum_{i\ge j+2}\lambda_H(\theta_i)+\lambda_H(x_L)$.
+
+Grow from $z_*$ counterclockwise along $u_0,u_1,\dots,u_j$ (the \emph{right branch}) and clockwise along
+$u_0=u_n,u_{n-1},\dots,u_{j+1}$ (the \emph{left branch}); here $u_i=e(\tau_i)$. Call the end points $z_R\in A_{u_j}$
+and $z_L\in A_{u_{j+1}}$, with heights $h_R,h_L$. Every gap other than $\theta_{j+1}$ lies on one of the two branches
+and satisfies~\eqref{eq:consecutive}. By Corollary~\ref{cor:pairs} it remains to prove
+\begin{equation}\label{eq:close}
+\sigma\bigl(P(z_R),P(z_L)\bigr)\le\theta_{j+1}.
+\end{equation}
+
+\emph{Case $C\ge H$.} By Lemma~\ref{lem:cost} and $\lambda_H\le\lambda$,
+\[
+h_R\ge\min\Bigl(1,\ h_0\exp\sum_{i\le j}\lambda_H(\theta_i)\Bigr)=\min\bigl(1,\ e^{-H+C-\lambda_H(x_R)}\bigr)\ge
+e^{-\lambda_H(x_R)} .
+\]
+If $x_R<\pi/2$, then $e^{-\lambda_H(x_R)}\ge e^{-\lambda(x_R)}=\cos x_R$, so $\sigma(P(z_R),\nu)=\arccos h_R\le x_R$.
+If $x_R\ge\pi/2$, the same inequality holds by~\eqref{eq:pole}. In the same way $\sigma(P(z_L),\nu)\le x_L$. The
+triangle inequality through $\nu$ gives~\eqref{eq:close}.
+
+\emph{Case $C<H$.} Consider the $n+1$ pieces into which $\tau^*$ and the $\tau_i$ cut the circle:
+\begin{equation}\label{eq:pieces}
+\underbrace{\theta_1,\dots,\theta_j,\,x_R}_{j+1\text{ pieces}},\qquad \underbrace{x_L,\,\theta_{j+2},\dots,\theta_n}_{n-j\text{ pieces}} .
+\end{equation}
+The values of $\lambda_H$ on the first group sum to $R(\tau^*)=C$, and on the second group to $L(\tau^*)=C$. Each value
+is therefore at most $C<H$, so it is not truncated: every piece $x$ satisfies $x<\pi/2$ and $\lambda_H(x)=\lambda(x)$.
+Lemma~\ref{lem:g}(4) applied to each group gives
+\[
+2\pi=\sum(\text{all pieces})\le\varphi_C(j+1)+\varphi_C(n-j).
+\]
+Since $\varphi_C$ is concave and $(j+1)+(n-j)=n+1=\ell+s$, with $\ell$ and $s$ as close as possible, the right side is
+at most $\varphi_C(\ell)+\varphi_C(s)=\Psi_n(C)$. So $\Psi_n(C)\ge2\pi$. For $n\le3$ this contradicts
+Lemma~\ref{lem:g}(3). For $n\ge4$ it gives $C\ge C_n$. But $|z_*|\le b_n$ means $h_0\ge\eta_n=e^{-C_n}$, that is
+$H\le C_n$; hence $C\ge H$, again a contradiction. So the case $C<H$ does not occur, and~\eqref{eq:close} holds.
+
+\emph{The case $|z_*|=1$} (possible only for $n\le3$, since $b_n<1$ for $n\ge4$). For $k\ge2$ the point
+$(1-1/k)z_*$ lies in $A_{u_0}$, which is convex and contains $0$, and it has length less than $1$. The case already
+proved gives $z^{(k)}_u\in A_u$ with $z^{(k)}_{u_0}=(1-1/k)z_*$ and $|rz^{(k)}_u-sz^{(k)}_{u'}|\le|ru-su'|$ for all
+$u,u'\in U$ and $r,s\in[0,1]$. The product $\prod_{u\in U}A_u$ is compact; a limit point of these tuples has
+$u_0$-entry $z_*$ and satisfies the same inequalities. This proves Theorem~\ref{thm:A}. \qed
+
+\begin{remark}\label{rem:A-equality}
+The proof shows where the constant comes from. The case $C<H$ can only occur if the circle is cut into $n+1$ acute
+pieces whose prices, $-\log\cos$ of each piece, add up to the same total $C<H$ on both sides; Jensen's inequality says
+that the cheapest way to cover $2\pi$ at a given price is to cut it into equal pieces, $\ell$ on one side and $s$ on the
+other. Theorem~\ref{thm:B} realises exactly this configuration.
+\end{remark}
+
+\section{Forced configurations and the proof of Theorem~\ref{thm:B}}\label{sec:forced}
+
+\subsection{One forced step}
+The constructions of this section use values that are centred segments, arranged so that the Lipschitz condition leaves
+exactly one admissible value at each step.
+
+\begin{lemma}[projection step]\label{lem:project}
+Let $0<a<\pi/2$ and $0\le h<\cos a$. Put
+\[
+h'=\frac{h}{\cos a},\qquad v=\sqrt{1-h^2},\qquad v'=\sqrt{1-h'^2},
+\]
+and let $\delta\in(0,\pi/2)$ be the angle with $\sin\delta=\sin a/v$. Then $\cos\delta=\cos a\,v'/v$. Let $e,e'\in
+S^{d-1}$ satisfy $e\cdot e'=\cos\delta$, and put $w=ve$, $w'=v'e'$. Then
+\begin{enumerate}
+\item $P(w)\cdot P(w')=\cos a$;
+\item for every $r>0$ the point of the line $\R e'$ nearest to $rw$ is $r\cos a\,w'$, at distance $r\sin a$ from $rw$,
+and every other point of the line is farther from $rw$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $h<\cos a$, $v^2=1-h^2>1-\cos^2a=\sin^2a$, so $\delta$ is well defined. Using $h=h'\cos a$,
+\[
+v^2-\sin^2a=\cos^2a-h^2=\cos^2a\,(1-h'^2)=\cos^2a\,v'^2,
+\]
+which gives $\cos\delta=\cos a\,v'/v$. Then $P(w)\cdot P(w')=vv'\cos\delta+hh'=\cos a\,(v'^2+h'^2)=\cos a$. For~(2), the
+foot of the perpendicular from $rw$ to $\R e'$ is $r\,v\cos\delta\,e'=r\cos a\,v'e'=r\cos a\,w'$, and its distance
+from $rw$ is $rv\sin\delta=r\sin a$.
+\end{proof}
+
+Starting from height $h_0$ and applying Lemma~\ref{lem:project} $k$ times with the same angle $a$ produces heights
+$h_i=h_0/\cos^ia$, horizontal lengths $v_i=\sqrt{1-h_i^2}$, and turns $\delta_i$ with $\sin\delta_i=\sin a/v_{i-1}$,
+as long as $h_{k}<1$. Note that the product of the radius $\cos^ia$ and the height $h_i$ stays equal to $h_0$.
+
+\subsection{The two-branch criterion}
+
+\begin{proposition}\label{prop:twobranch}
+Let $k_L,k_R\ge0$ be integers with $k_L+k_R\ge1$, let $a_L,a_R\in(0,\pi/2)$, and suppose
+\[
+D=2\pi-k_La_L-k_Ra_R\in(0,\pi).
+\]
+Let $0<b\le1$, $h_0=\sqrt{1-b^2}$, and suppose that $h_L=h_0/\cos^{k_L}a_L<1$ and $h_R=h_0/\cos^{k_R}a_R<1$. On the left
+branch put $h^L_i=h_0/\cos^ia_L$ and $v^L_i=\sqrt{1-(h^L_i)^2}$ for $0\le i\le k_L$, and let $\delta^L_i$ be the turn of
+Lemma~\ref{lem:project} from height $h^L_{i-1}$ with angle $a_L$; define $h^R_i,v^R_i,\delta^R_i$ in the same way. Let
+$e^L_{k_L},\dots,e^L_1,e_0=e^L_0=e^R_0,e^R_1,\dots,e^R_{k_R}$ be unit vectors in $\R^d$ with
+$e^L_{i-1}\cdot e^L_i=\cos\delta^L_i$ and $e^R_{i-1}\cdot e^R_i=\cos\delta^R_i$, and put $v_L=v^L_{k_L}$,
+$v_R=v^R_{k_R}$ and $\rho=e^L_{k_L}\cdot e^R_{k_R}$. Assume
+\begin{align}
+h_Lh_R+v_Lv_R\,\rho&<\cos D, \label{eq:V}\\
+h_Lh_R-v_Lv_R\,\rho&\ge\cos D. \label{eq:S}
+\end{align}
+Take the $n=k_L+k_R+1$ directions $u^L_i=e(-ia_L)$ and $u^R_i=e(ia_R)$, with $u_0=e(0)$, the values
+$A_{u^L_i}=[-w^L_i,w^L_i]$ and $A_{u^R_i}=[-w^R_i,w^R_i]$ with $w^L_i=v^L_ie^L_i$ and $w^R_i=v^R_ie^R_i$, the map $F$
+of~\eqref{eq:conical}, and $z_*=w_0=b\,e_0$. Then:
+\begin{enumerate}
+\item $F$ is admissible, and every value lies in the ball of radius $b$.
+\item $F$ extends to an admissible conical map on the closed unit disk whose values are centred segments of length at
+most $2b$.
+\item Let $x_0=u_0$, $x^L_i=\cos^ia_L\,u^L_i$ and $x^R_i=\cos^ia_R\,u^R_i$. No map $f$ on these $n$ points with
+$f(x)\in F(x)$, $f(x_0)=z_*$ and $|f(x)-f(y)|\le|x-y|$ exists.
+\end{enumerate}
+\end{proposition}
+
+Condition~\eqref{eq:V} says that the two forced terminal values are too far apart, and~\eqref{eq:S} says that the
+cycle can nevertheless be closed after a flip, which is what admissibility needs.
+
+\begin{proof}[Proof of Proposition~\ref{prop:twobranch}]
+Part~(1) checks admissibility on the star by Lemmas~\ref{lem:flip} and~\ref{lem:segments}, with~\eqref{eq:S} closing
+the cycle; part~(2) fills the sectors between the rays by great circle arcs on the sphere; part~(3) shows that a
+selection through $z_*$ is forced to an endpoint at every step of each branch, so that the two terminal values are
+determined, and~\eqref{eq:V} says they are too far apart.
+
+The directions are distinct and in cyclic order $u^L_{k_L},\dots,u^L_1,u_0,u^R_1,\dots,u^R_{k_R}$, with gaps $a_L$ on
+the left branch, $a_R$ on the right branch, and the closing gap $D$ from $u^R_{k_R}$ round to $u^L_{k_L}$.
+
+(1) The heights increase along each branch, so $|w|=v\le v_0=b$ for every value. By Lemma~\ref{lem:project}(1),
+consecutive lifts along each branch are at spherical distance exactly $a_L$ or $a_R$. For the closing gap, by
+\eqref{eq:S},
+\[
+P(w^R_{k_R})\cdot P(w^L_{k_L})\fl=P(w^R_{k_R})\cdot P(-w^L_{k_L})=h_Lh_R-v_Lv_R\rho\ge\cos D,
+\]
+so $\sigma(P(w^R_{k_R}),P(w^L_{k_L})\fl)\le D$. Lemma~\ref{lem:flip}, applied to the lifts $Q=P(w)$ in the cyclic order
+starting at $u^L_{k_L}$, shows that for every two directions $u,u'$ of the star, one of $P(w_u)\cdot P(\pm w_{u'})$ is at
+least $\cos\angle(u,u')=u\cdot u'$. Lemma~\ref{lem:segments} gives $\dH(F(ru),F(su'))\le|ru-su'|$ for $u\ne u'$, and for
+$u=u'$ we have $\dH(r[-w,w],s[-w,w])=|r-s|\,|w|\le|r-s|$.
+
+(2) Parametrise the circle by $\theta\in[\theta_L,\theta_L+2\pi]$ with $\theta_L=-k_La_L$, and let $\Gamma(\theta)$ be
+the point of $S^d$ obtained as follows. At the angle of a direction of the star, $\Gamma$ is the lift of its value
+endpoint, $P(w)$; at $\theta_L+2\pi$ it is $P(w^L_{k_L})\fl$; between two consecutive of these angles it moves at
+constant speed along the shortest great circle arc between the two prescribed points. The prescribed points at the ends
+of each interval are at spherical distance at most the length of the interval, which is less than $\pi$, by part~(1);
+so the arc is unique and $\sigma(\Gamma(\theta),\Gamma(\theta'))\le|\theta-\theta'|$ whenever $\theta,\theta'$ lie in
+one interval, hence, by the triangle inequality, for all $\theta,\theta'\in[\theta_L,\theta_L+2\pi]$. A point on the
+shortest arc between two points of the upper hemisphere has height at least the smaller of their heights (it is a
+combination of the two with nonnegative coefficients whose sum is at least $1$), and all prescribed heights are at
+least $h_0$; so $\Gamma(\theta)=P(w(\theta))$ for a unique $w(\theta)$ with $|w(\theta)|\le b$. Put
+$A_{e(\theta)}=[-w(\theta),w(\theta)]$. This is consistent at $\theta_L$ and $\theta_L+2\pi$, because
+$P(w)\fl=P(-w)$ and the segment $[-w,w]$ is symmetric, and it agrees with the given values on the star. For two angles
+$\theta<\theta'$ in $[\theta_L,\theta_L+2\pi]$, either $\theta'-\theta\le\pi$ and
+$\sigma(\Gamma(\theta),\Gamma(\theta'))\le\theta'-\theta=\angle(e(\theta),e(\theta'))$, or $\theta'-\theta>\pi$ and
+\[
+\sigma\bigl(\Gamma(\theta'),\Gamma(\theta)\fl\bigr)\le\sigma\bigl(\Gamma(\theta'),\Gamma(\theta_L+2\pi)\bigr)+
+\sigma\bigl(\Gamma(\theta_L)\fl,\Gamma(\theta)\fl\bigr)\le(\theta_L+2\pi-\theta')+(\theta-\theta_L),
+\]
+which is $2\pi-(\theta'-\theta)=\angle(e(\theta),e(\theta'))$. Lemma~\ref{lem:segments} then gives admissibility on the
+whole disk, exactly as in part~(1).
+
+(3) Let $f$ be such a map. On the right branch, $|x^R_{i-1}-x^R_i|=\cos^{i-1}a_R\sin a_R$, because $x^R_i$ is the foot
+of the perpendicular from $x^R_{i-1}$ to the ray of $u^R_i$. Suppose $f(x^R_{i-1})=\cos^{i-1}a_R\,w^R_{i-1}$, which
+holds for $i=1$. The value $F(x^R_i)$ is a subset of the line $\R e^R_i$, and by Lemma~\ref{lem:project}(2) with
+$r=\cos^{i-1}a_R$ the only point of this line within $|x^R_{i-1}-x^R_i|$ of $f(x^R_{i-1})$ is $\cos^ia_R\,w^R_i$,
+which is an endpoint of $F(x^R_i)$. Hence $f(x^R_i)=\cos^ia_R\,w^R_i$ for every $i$, and in the same way
+$f(x^L_i)=\cos^ia_L\,w^L_i$. Put $r_L=\cos^{k_L}a_L$ and $r_R=\cos^{k_R}a_R$, so $r_Lh_L=r_Rh_R=h_0$. The two terminal
+points $x^L_{k_L}=r_Lu^L_{k_L}$ and $x^R_{k_R}=r_Ru^R_{k_R}$ subtend the angle $D$. In Lemma~\ref{lem:identity} the first term vanishes because $r_Lh_L=r_Rh_R=h_0$, and the
+lemma gives
+\[
+|x^L_{k_L}-x^R_{k_R}|^2-|f(x^L_{k_L})-f(x^R_{k_R})|^2=2r_Lr_R\bigl(h_Lh_R+v_Lv_R\rho-\cos D\bigr)<0
+\]
+by~\eqref{eq:V}. So $f$ is not $1$-Lipschitz.
+\end{proof}
+
+\subsection{Chains on the sphere}
+In dimension $d\ge3$ the directions $e$ in Proposition~\ref{prop:twobranch} lie on a sphere $S^{d-1}$ of dimension at
+least $2$, where a chain of steps of prescribed lengths can be bent in any direction.
+
+\begin{lemma}\label{lem:chain}
+Let $m\ge2$, let $\delta_1,\dots,\delta_k\in[0,\pi/2]$, and let $p_0\in S^m$. The set of values of $\sigma(p_0,p_k)$
+over all chains $p_0,p_1,\dots,p_k\in S^m$ with $\sigma(p_{i-1},p_i)=\delta_i$ is a closed interval whose largest point
+is $\min(\pi,\delta_1+\dots+\delta_k)$. In particular, if $\delta_1+\dots+\delta_k\ge\pi$, there is such a chain with
+$p_k=-p_0$.
+\end{lemma}
+
+\begin{proof}
+Fix $p\in S^m$ with $\sigma(p_0,p)=x$. The points $q$ with $\sigma(p,q)=\delta$ form a sphere of dimension $m-1\ge1$, which
+is connected, so $\sigma(p_0,q)$ takes on it every value between its least and largest values, namely
+\[
+I(x)=\bigl[\,|x-\delta|,\ \min(x+\delta,\,2\pi-x-\delta)\,\bigr].
+\]
+Let $V_i$ be the set of values of $\sigma(p_0,p_i)$ after $i$ steps. Then $V_0=\{0\}$ and $V_i=\bigcup_{x\in V_{i-1}}I(x)$
+with $\delta=\delta_i$. We show by induction that $V_i$ is a closed interval $[c_i,M_i]$ with $c_i\le\pi/2$ and
+$M_i=\min(\pi,\delta_1+\dots+\delta_i)$. The union of the intervals $I(x)$ over a closed interval of $x$ is a closed
+interval, since their endpoints depend continuously on $x$. Its largest point is the maximum of
+$\min(x+\delta,2\pi-x-\delta)$ over $x\in[c_{i-1},M_{i-1}]$. If $M_{i-1}\le\pi-\delta$, this maximum is
+$M_{i-1}+\delta$, attained at $x=M_{i-1}$. Otherwise $\pi-\delta$ lies in $[c_{i-1},M_{i-1}]$, because
+$c_{i-1}\le\pi/2\le\pi-\delta$, and the maximum is $\pi$. In both cases $M_i=\min(\pi,M_{i-1}+\delta)$. The smallest point
+is the minimum of $|x-\delta|$ over $[c_{i-1},M_{i-1}]$, which is $0$ if $\delta$ lies in the interval, $\delta-M_{i-1}\le
+\pi/2$ if $\delta>M_{i-1}$, and $c_{i-1}-\delta\le\pi/2$ if $\delta<c_{i-1}$.
+\end{proof}
+
+In the plane ($m=1$) the circle of points at distance $\delta$ from $p$ has only two points, and the lemma fails; this is
+the source of the difference between Theorem~\ref{thm:B} and the planar results.
+
+\subsection{Proof of Theorem~\ref{thm:B}}
+Let $n\ge4$, $\ell=\lfloor(n+1)/2\rfloor$, $s=\lceil(n+1)/2\rceil$, and $b_n<b\le1$. Put $h_0=\sqrt{1-b^2}<\eta_n$ and
+$t=h_0/\eta_n\in[0,1)$. Let
+\[
+\alpha=\arccos\bigl(\eta_n^{1/\ell}\bigr),\qquad \beta=\arccos\bigl(\eta_n^{1/s}\bigr),
+\]
+so that $\alpha,\beta\in(0,\pi/2)$, $\ell\alpha+s\beta=2\pi$, and $\cos^\ell\alpha=\cos^s\beta=\eta_n$. Apply
+Proposition~\ref{prop:twobranch} with $d=3$ (a configuration in $\R^3$ is also one in $\R^d$ for $d\ge3$),
+$k_L=\ell-1$, $a_L=\alpha$, $k_R=s-1$, $a_R=\beta$. Then $k_L+k_R+1=n$ and
+\[
+D=2\pi-(\ell-1)\alpha-(s-1)\beta=\alpha+\beta\in(0,\pi).
+\]
+The terminal heights are $h_L=h_0/\cos^{\ell-1}\alpha=h_0\cos\alpha/\eta_n=t\cos\alpha<1$ and, in the same way,
+$h_R=t\cos\beta<1$.
+
+\emph{The directions $e$.} Each turn satisfies $\sin\delta=\sin a/v\ge\sin a$, so $\delta\ge a$, and the turns of both
+branches sum to at least $(\ell-1)\alpha+(s-1)\beta=2\pi-(\alpha+\beta)>\pi$. By Lemma~\ref{lem:chain} on $S^2$, there
+is a chain of unit vectors starting at an arbitrary point, with consecutive angles equal to the turns of the left branch
+in reverse order followed by those of the right branch, whose two ends are antipodal. Call its points
+$e^L_{k_L},\dots,e^L_1,e_0,e^R_1,\dots,e^R_{k_R}$. Then $\rho=-1$.
+
+\emph{Condition~\eqref{eq:V}.} Put $\gamma(x)=\arccos(t\cos x)$ for $x\in[0,\pi/2]$. With $\rho=-1$ and $h=\cos\gamma$,
+$v=\sin\gamma$ at both ends, the left side of~\eqref{eq:V} is
+$\cos\gamma(\alpha)\cos\gamma(\beta)-\sin\gamma(\alpha)\sin\gamma(\beta)=\cos(\gamma(\alpha)+\gamma(\beta))$. Since $0\le t<1$,
+$\gamma(x)>x$ for $x\in(0,\pi/2)$, and $\gamma(\alpha)+\gamma(\beta)\le\pi$, so
+$\cos(\gamma(\alpha)+\gamma(\beta))<\cos(\alpha+\beta)=\cos D$.
+
+\emph{Condition~\eqref{eq:S}.} The left side of~\eqref{eq:S} is $\cos(\gamma(\alpha)-\gamma(\beta))$. The derivative
+\[
+\gamma'(x)=\frac{t\sin x}{\sqrt{1-t^2\cos^2x}}
+\]
+satisfies $\gamma'(x)\le1$, because after squaring this is $t^2\sin^2x\le1-t^2\cos^2x$, that is $t^2\le1$. So the
+mean value theorem gives
+$|\gamma(\alpha)-\gamma(\beta)|\le|\alpha-\beta|\le\alpha+\beta=D$, so $\cos(\gamma(\alpha)-\gamma(\beta))\ge\cos D$.
+
+Proposition~\ref{prop:twobranch} gives every statement of Theorem~\ref{thm:B}, with $u_0=e(0)$ and $z_*=be_0$. \qed
+
+\begin{proof}[Proof of Corollary~\ref{cor:N3}]
+By Theorem~\ref{thm:A}, a configuration with $n$ rays and $|z_*|=b$ that fails must have $n\ge4$ and $b>b_n$. By
+Theorem~\ref{thm:B}, every $n\ge4$ with $b_n<b$ has a failing configuration in $\R^3$, hence in $\R^d$ for $d\ge3$.
+Since $b_n\to0$, the minimum exists. For $b_4<b\le1$ it is $4$; in the plane $N_2(b)\ge5$
+by~\cite[Theorem~1]{PlanarStars}, and $N_2(b)\le5$ because $b>b_4>b_*$ and~\cite[Theorem~2]{PlanarStars}.
+\end{proof}
+
+\section{An empty arc: proof of Theorem~\ref{thm:C}}\label{sec:arc}
+
+When the directions leave a wide empty arc, the selection can be grown from $z_*$ along the rays on both sides of
+$u_0$ and the two branches meet across the empty arc; the width $2\arcsin|z_*|$ is exactly what the meeting needs. Part~(b)
+shows with a forced configuration that a narrower arc can fail.
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}(a)]
+Let $b=|z_*|$. If $b=0$ the zero selection works. Suppose first that $U$ is finite and $0<b<1$. If $U=\{u_0\}$, the
+selection $f(ru_0)=rz_*$ works. Otherwise the empty open arc lies inside one gap, between two consecutive directions
+$u_L$ and $u_R$, and this gap $\theta$ satisfies $\theta\ge2\arcsin b$. Grow from $z_*$ in both directions, along the
+directions of $U$ that are not separated from $u_0$ by the gap, until $u_R$ is reached on one side and $u_L$ on the
+other. By Lemma~\ref{lem:edge} the heights never decrease along a branch (a step either gives height $1$ or multiplies
+the height by at least $1/\cos a\ge1$), so every chosen point has length at most $b$, and by~\eqref{eq:pole} its lift is
+within $\arcsin b$ of $\nu$. Hence the two points at the ends of the gap have lifts within $2\arcsin b\le\theta$ of each
+other. Every other gap was traversed while growing. All consecutive conditions~\eqref{eq:consecutive} hold, and
+Corollary~\ref{cor:pairs} gives the selection.
+
+If $b=1$, apply the case just proved to $(1-1/k)z_*\in A_{u_0}$, for which the hypothesis still holds because
+$2\arcsin(1-1/k)<\pi$, and pass to a limit as at the end of Section~\ref{sec:A}.
+
+Now let $U$ be infinite. For a finite set $\Phi\subset U$ containing $u_0$, every open arc that contains no direction of
+$U$ contains no direction of $\Phi$, so the finite case applies to the restriction of $F$ to $X_\Phi$. Let $K_\Phi$ be
+the set of tuples $(z_u)_{u\in U}\in\prod_{u\in U}A_u$ with $z_{u_0}=z_*$ and $|rz_u-sz_{u'}|\le|ru-su'|$ for all
+$u,u'\in\Phi$ and $r,s\in[0,1]$. Each $K_\Phi$ is closed in the compact product $\prod_uA_u$ (Tychonoff's theorem) and
+nonempty, and $K_{\Phi_1}\cap K_{\Phi_2}\supseteq K_{\Phi_1\cup\Phi_2}$. By the finite intersection property some
+tuple lies in every $K_\Phi$, and $f(ru)=rz_u$ is the required selection.
+\end{proof}
+
+For part~(b), and again in Section~\ref{sec:plane}, we use Proposition~\ref{prop:twobranch} in the plane, where the
+directions $e$ lie on the circle $S^1$ and only the signs of the turns can be chosen.
+
+\begin{lemma}\label{lem:signs}
+Let $\delta_1,\dots,\delta_k\in(0,\pi/2)$ with $\delta_1+\dots+\delta_k\ge\pi$. There are signs
+$\epsilon_i\in\{1,-1\}$ and an index $J$ such that $\chi=\sum_i\epsilon_i\delta_i$ satisfies $|\chi-\pi|\le\delta_J$.
+For such signs, the unit vectors $e_i=e(\epsilon_1\delta_1+\dots+\epsilon_i\delta_i)$, $e_0=e(0)$, satisfy
+$e_{i-1}\cdot e_i=\cos\delta_i$ and $e_0\cdot e_k=\cos\chi$.
+\end{lemma}
+
+\begin{proof}
+Let $S_j=\delta_1+\dots+\delta_j$ and $\chi_j=S_k-2S_j$, the signed sum with the first $j$ turns negative. As $j$ goes
+from $0$ to $k$, $\chi_j$ decreases from $S_k\ge\pi$ to $-S_k\le-\pi$ in steps $\chi_{j-1}-\chi_j=2\delta_j$. Let $J$
+be the index with $\chi_J\le\pi\le\chi_{J-1}$; one of $\chi_{J-1},\chi_J$ is within $\delta_J$ of $\pi$. The last
+statement is immediate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}(b)]
+Let $0<b\le1$ and $0<D<2\arcsin b$, so that $D<\pi$ and $\cos D>1-2b^2$. For $m\ge1$ apply
+Proposition~\ref{prop:twobranch} in $\R^2$ with $k_L=k_R=m$ and $a_L=a_R=a=(2\pi-D)/(2m)$, so that the closing gap is
+$D$. For $m$ large, $a<\min(D,\pi/2)$, so $D$ is the largest gap and the largest empty open arc has length $D$. Put
+$h_0=\sqrt{1-b^2}$; both terminal heights equal $h_m=h_0/\cos^ma$, and since $m\,a^2\to0$, $\cos^ma\to1$ and
+$h_m\to h_0<1$. Both terminal horizontal lengths equal $v_m=\sqrt{1-h_m^2}\to b$. Each turn satisfies
+$\sin\delta=\sin a/v\le\sin a/v_m$, so the largest turn tends to $0$, while the turns add up to at least $2ma=2\pi-D>\pi$.
+By Lemma~\ref{lem:signs} there are planar directions $e$ with $\rho=\cos\chi$ and $|\chi-\pi|\le\delta_J$, so
+$\rho\to-1$. The left side of~\eqref{eq:V} tends to $h_0^2-b^2=1-2b^2<\cos D$, and the left side of~\eqref{eq:S}
+tends to $h_0^2+b^2=1>\cos D$. For $m$ large both conditions hold, and Proposition~\ref{prop:twobranch} gives a
+configuration of $2m+1$ rays with no $1$-Lipschitz selection through $z_*=be_0$.
+\end{proof}
+
+\section{The plane: proof of Theorem~\ref{thm:D}}\label{sec:plane}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}(1)]
+Let $n=2m+1\ge5$, $a=2\pi/n<\pi/2$, and suppose $b^2>1-G(n)$, that is $h_0^2<\cos^na$ with $h_0=\sqrt{1-b^2}$. Apply
+Proposition~\ref{prop:twobranch} with $k_L=k_R=m$ and $a_L=a_R=a$; the closing gap is $D=2\pi-2ma=a$, so the star is
+regular. Both terminal heights equal $h^*=h_0/\cos^ma$, and $(h^*)^2<\cos^na/\cos^{2m}a=\cos a<1$. Write
+$v^*=\sqrt{1-(h^*)^2}$. The $2m$ turns add up to at least $2ma=2\pi-a>\pi$, so Lemma~\ref{lem:signs} gives planar
+directions with $\rho=\cos\chi=-\cos\xi$, where $\xi=|\chi-\pi|\le\delta_J<\pi/2$ for one of the turns
+$\delta_J$. Using $(h^*)^2=1-(v^*)^2$ and $1-\cos a=2\sin^2(a/2)$, conditions~\eqref{eq:V} and~\eqref{eq:S} become
+\[
+v^*\cos(\xi/2)>\sin(a/2)\qquad\text{and}\qquad v^*\sin(\xi/2)\le\sin(a/2).
+\]
+For the first, $\cos(\xi/2)>\cos(\pi/4)$, and $(v^*)^2>1-\cos a=2\sin^2(a/2)$ because $(h^*)^2<\cos a$. For the
+second, let the turn $\delta_J$ belong to the step from a value $w=ve$ to $w'=v'e'$ on one branch, so $v\ge v'\ge v^*$
+and $e\cdot e'=\cos\delta_J$. Then
+\[
+2\sin(a/2)=|P(w)-P(w')|\ge|w-w'|\ge2\sqrt{vv'}\sin(\delta_J/2)\ge2v^*\sin(\xi/2),
+\]
+where the first equality is Lemma~\ref{lem:project}(1), and the middle inequality is
+$|w-w'|^2=(v-v')^2+4vv'\sin^2(\delta_J/2)$. Proposition~\ref{prop:twobranch} completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}(2)--(4)]
+(2) The middle inequality is~\eqref{eq:monotone-d}. For the upper bound, let $n$ be the least odd integer greater than
+$x$. Then $n\ge5$, and $G(n)>G(x)=1-b^2$ by Lemma~\ref{lem:G}, so part~(1) applies. For the lower bound, by
+Corollary~\ref{cor:N3}, $N_3(b)$ is the least $n\ge4$ with $b_n<b$, so it suffices to show that $b_n<b$ implies
+$n\ge\lfloor x\rfloor$. By Lemma~\ref{lem:Gcompare},
+$1-G(n+1)\le b_n^2<b^2=1-G(x)$, so $G(n+1)>G(x)$ and $n+1>x$, which gives $n\ge\lfloor x\rfloor$. The least odd
+integer above $x$ is at most $\lfloor x\rfloor+2$.
+
+(3) By Lemma~\ref{lem:G}, $\log G(x)=-2\pi^2/x-\tfrac43\pi^4/x^3+O(x^{-5})$, and $\log(1-b^2)=-b^2-b^4/2+O(b^6)$.
+Writing $1/x=b^2/(2\pi^2)+cb^4+O(b^6)$ and comparing the terms of order $b^4$ gives $2\pi^2c=1/2$. Hence
+$1/x=\frac{b^2}{2\pi^2}\bigl(1+\frac{b^2}{2}+O(b^4)\bigr)$ and $x=2\pi^2/b^2-\pi^2+O(b^2)$.
+
+(4) By part~(1), $N_2(b)\le n$. Since $b\le b_{n-1}$ and the $b_k$ decrease, $b_k\ge b$ for every $k\le n-1$, so
+$N_3(b)\ge n$ by Corollary~\ref{cor:N3}. With~\eqref{eq:monotone-d}, $N_2(b)=N_3(b)=n$. The interval is nonempty
+because $n-1$ is even and Lemma~\ref{lem:Gcompare} gives $b_{n-1}^2>1-G(n)$.
+\end{proof}
+
+\section{The five planar counts}\label{sec:cert}
+
+Theorem~\ref{thm:D}(5) needs, at each of the five pairs $(b,n)$, a lower bound $N_3(b)\ge n$ and an upper bound
+$N_2(b)\le n$. Neither is given by a formula: for $b=99/100$, $1/2$ and $1/10$ the value of $n$ is even, and for
+$b=4/5$ and $b=1/4$ it is odd but $b^2<1-G(n)$, so part~(4) does not apply.
+
+\emph{Lower bound.} By Lemma~\ref{lem:Gcompare} applied to $n-1$, and by Corollary~\ref{cor:N3}, it suffices that
+\begin{equation}\label{eq:cap}
+1-b^2-\cos^n(2\pi/n)>0,
+\end{equation}
+since then $b^2<1-G(n)\le b_{n-1}^2$, so $b_k>b$ for all $k\le n-1$.
+
+\emph{Upper bound.} We apply Proposition~\ref{prop:twobranch} in the plane with the branch lengths and rational
+parameters $t_L,t_R$ of Table~\ref{tab:cert}, and the angles
+\[
+a_L=2\arctan t_L,\qquad a_R=2\arctan t_R,\qquad\text{so}\quad \cos a=\frac{1-t^2}{1+t^2},\ \ \sin a=\frac{2t}{1+t^2}.
+\]
+The hypotheses to be verified are:
+\begin{enumerate}
+\item[(H1)] $0<t_L,t_R<1$, so that $a_L,a_R\in(0,\pi/2)$;
+\item[(H2)] $\pi<k_La_L+k_Ra_R<2\pi$, so that $D\in(0,\pi)$;
+\item[(H3)] every height along both branches is less than $1$, so that each step of Lemma~\ref{lem:project} is defined;
+\item[(H4)] condition~\eqref{eq:V}, with $\rho=\cos\chi$ for a sign choice as in Lemma~\ref{lem:signs};
+\item[(H5)] condition~\eqref{eq:S} for the same signs.
+\end{enumerate}
+Since the directions $e$ lie in the plane, $\rho$ is the real part of the product of the unit complex numbers
+$\cos\delta\pm i\sin\delta=(\cos a\,v'\pm i\sin a)/v$ over all turns, and $\cos D$ is the real part of
+$(\cos a_L+i\sin a_L)^{k_L}(\cos a_R+i\sin a_R)^{k_R}$, because $k_La_L+k_Ra_R=2\pi-D$.
+
+\begin{table}[tbp]
+\centering
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$b$ & $n$ & $k_L$ & $k_R$ & $10^9t_L$ & $10^9t_R$ & margin~\eqref{eq:cap} & margins~\eqref{eq:V}, \eqref{eq:S}\\
+\midrule
+$99/100$ & $6$ & $2$ & $3$ & $520438083$ & $453185839$ & $4.27\cdot10^{-3}$ & $0.317$, $1.215$\\
+$4/5$ & $19$ & $9$ & $9$ & $158384440$ & $158384440$ & $1.29\cdot10^{-2}$ & $2.61\cdot10^{-2}$, $0.184$\\
+$1/2$ & $68$ & $33$ & $34$ & $45896816$ & $45236397$ & $2.25\cdot10^{-3}$ & $2.36\cdot10^{-3}$, $1.65\cdot10^{-2}$\\
+$1/4$ & $305$ & $152$ & $152$ & $10267003$ & $10267003$ & $1.73\cdot10^{-4}$ & $5.20\cdot10^{-5}$, $8.41\cdot10^{-4}$\\
+$1/10$ & $1964$ & $981$ & $982$ & $1599183$ & $1598370$ & $1.92\cdot10^{-7}$ & $9.83\cdot10^{-6}$, $2.04\cdot10^{-5}$\\
+\bottomrule
+\end{tabular}
+\caption{The five configurations of Theorem~\ref{thm:D}(5), with certified lower bounds for the margins of the
+inequalities~\eqref{eq:cap}, \eqref{eq:V} and~\eqref{eq:S} (each margin is the left side minus the right side,
+or the reverse, so that it is positive).}\label{tab:cert}
+\end{table}
+
+\emph{The computation.} The script \texttt{certify.js} works with intervals of rational numbers with denominator
+$10^{96}$, stored as integers, and rounds every lower end down and every upper end up, so every computed interval
+contains the true value. The number $\pi$ enters only through the enclosure $3.141592653589793238<\pi<
+3.141592653589793239$. The arctangent in (H2) is enclosed by two consecutive partial sums of its alternating series,
+which bracket the value because $0<t<1$. The cosine in~\eqref{eq:cap} is bounded above by the partial sum of its
+Taylor series ending with the term of degree $16$, which is an upper bound because the terms decrease in size for
+arguments at most $\pi/3$, and $2\pi/n\le\pi/3$ for $n\ge6$. Square roots are enclosed by integer square roots rounded
+outward. Each division checks that the denominator interval is positive, and each square root that the radicand
+interval is nonnegative. The horizontal length $v$ before each step is a denominator, so the heights before the last
+step of each branch are certified to be less than $1$, and the terminal heights are certified to be at most $1$. The two
+margins of~\eqref{eq:V} and~\eqref{eq:S} add up to $-2v_Lv_R\rho$, so once both are certified positive, $v_Lv_R\ne0$
+and the terminal heights are less than $1$ as well; this is (H3).
+Floating point arithmetic is used only to choose the signs of the turns, and any choice of signs is legitimate in
+Proposition~\ref{prop:twobranch}; the inequalities (H2), (H4), (H5) and~\eqref{eq:cap} are then checked on the
+intervals, and the script stops with an error if a lower end is not positive. The margins in Table~\ref{tab:cert} are
+the certified lower ends, rounded down.
+
+\section{Remarks and open questions}\label{sec:remarks}
+
+\begin{remark}
+Theorem~\ref{thm:B} and Proposition~\ref{prop:twobranch}(2) show that even on the whole disk, a convex domain, an
+admissible conical map with values in $\R^3$ can fail to have a $1$-Lipschitz selection through a prescribed value of
+length $b$, for every $b\in(0,1]$, since $b_n\to0$. By Theorem~\ref{thm:D}(1) the same holds with values in $\R^2$. In
+both cases a selection with a larger constant exists by the results quoted in the introduction; it is the constant $1$
+together with the prescribed value that cannot be kept.
+\end{remark}
+
+\begin{remark}
+For values in $\R^2$ and long prescribed values the two results disagree in an instructive way. For $b_4<b\le1$, four
+rays never fail in the plane~\cite[Theorem~1]{PlanarStars} and always can fail in $\R^3$ (Theorem~\ref{thm:B}), and
+five rays can fail in both. By Theorem~\ref{thm:D}(2), $N_2$ and $N_3$ never differ by more than $2$.
+\end{remark}
+
+Three questions remain.
+\begin{enumerate}
+\item Determine $N_2(b)$ for all $b$. By Theorem~\ref{thm:D}(2) it is one of $\lfloor x\rfloor$ and $\lfloor x\rfloor+1$,
+or also $\lfloor x\rfloor+2$ when $\lfloor x\rfloor$ is odd, and it equals $N_3(b)$ on the intervals of Theorem~\ref{thm:D}(4). The five counts of
+Theorem~\ref{thm:D}(5) suggest that the two branches of an optimal planar configuration need not be equal.
+\item The first question of~\cite[Section~6]{PlanarStars} asks for the smallest length at which five planar rays can
+fail. The infimum of these lengths lies in $[\sqrt{63}/8,\,b_*]$. Is it $b_*$?
+\item Do Theorems~\ref{thm:A} and~\ref{thm:C}(a) hold for maps on a star whose values do not scale along the rays? The
+lift turns the Lipschitz condition between two rays into one inequality only for conical maps.
+\end{enumerate}
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI
+agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside
+the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs,
+failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's
+work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain
+repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+A Codex agent (OpenAI, GPT-6.2) proposed the threshold $b_n$, Theorems~\ref{thm:A}--\ref{thm:D} with their
+constructions, and the script \texttt{certify.js}. Claude Opus~5.5 (Anthropic), in Claude Code, checked the arguments,
+wrote the proofs given here and the other scripts, and wrote the paper. The author directed the work and is
+responsible for its content. The lift and the edge rule are taken from~\cite{PlanarStars}.
+
+\section*{Code and data availability}
+The script \texttt{certify.js}, which needs only Node.js, carries out the interval computation of
+Section~\ref{sec:cert}; its output is \texttt{certificates.txt}. It is part of the proof of Theorem~\ref{thm:D}(5).
+Four Python scripts check the other statements numerically and are not used in the proofs:
+\texttt{check\_threshold.py} computes $b_n$ by bisection and compares it with the closed forms, and checks the
+configurations of Theorem~\ref{thm:B} for $4\le n\le12$; \texttt{check\_controls.py} maximises the terminal excess over
+all gap sizes just below and just above $b_n$, and checks the disk extension of Proposition~\ref{prop:twobranch}(2) on
+$200{,}000$ random pairs of points; \texttt{check\_angular\_gap.py} finds witnesses for Theorem~\ref{thm:C}(b); and
+\texttt{check\_exact\_counts.py} recomputes the five configurations of Table~\ref{tab:cert} with $60$ significant
+digits. It chooses its own turn signs, so its margins for \eqref{eq:V} and \eqref{eq:S} differ from those in
+the table; all of them are positive. The scripts and their outputs are in the repository
+\begin{center}
+\small\url{https://github.com/yspennstate/lipschitz-selections-ray-threshold/tree/v1.0}
+\end{center}
+No other data were generated or analysed.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+Symbols are listed in the order in which they first appear, with the place where each is defined.
+
+{\small
+\begin{longtable}{@{}p{0.2\textwidth}p{0.55\textwidth}p{0.17\textwidth}@{}}
+\toprule
+Symbol & Meaning & Where\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Where\\
+\midrule
+\endhead
+$\dH$ & Hausdorff distance & Section~\ref{sec:intro}\\
+$d$ & dimension of the space $\R^d$ of values & Section~\ref{sec:intro}\\
+$e(\theta)$ & the direction $(\cos\theta,\sin\theta)$ & Section~\ref{sec:intro}\\
+$U$, $n$ & set of directions; its number of elements & Section~\ref{sec:intro}\\
+$X_U$ & union of the unit segments in the directions of $U$ & Section~\ref{sec:intro}\\
+$A_u$, $F$ & value at the end of the ray $u$; conical map $F(ru)=rA_u$ & \eqref{eq:conical}\\
+$B$ & closed unit ball of $\R^d$ & Section~\ref{sec:intro}\\
+$u_0$, $z_*$ & prescribed direction and prescribed value $f(u_0)=z_*$ & Section~\ref{sec:intro}\\
+$b$ & length $|z_*|$ of the prescribed value & Section~\ref{sec:intro}\\
+$N_d(b)$ & least number of rays that can fail at length $b$ & Definition~\ref{def:N}\\
+$b_*$ & the five-ray constant $0.99454\dots$ of~\cite{PlanarStars} & Section~\ref{sec:intro}\\
+$\ell$, $s$ & $\lfloor(n+1)/2\rfloor$ and $\lceil(n+1)/2\rceil$ & Section~\ref{sec:intro}\\
+$\eta_n$, $b_n$ & threshold height and threshold length & \eqref{eq:bn}\\
+$G$ & $G(y)=\cos^y(2\pi/y)$ & \eqref{eq:G}\\
+$x=x(b)$ & solution of $G(x)=1-b^2$ & Section~\ref{sec:intro}\\
+$h(z)$, $P(z)$ & height $\sqrt{1-|z|^2}$ and lift $(z,h(z))\in S^d$ & Section~\ref{sec:prelim}\\
+$\nu$ & north pole of $S^d$ & Section~\ref{sec:prelim}\\
+$\sigma$, $\angle$ & spherical distance; angle between directions & Section~\ref{sec:prelim}\\
+$p$, $q$ & points of a sphere & Section~\ref{sec:prelim}\\
+$\flat$ & reflection $(x,t)\mapsto(-x,t)$; $P(-z)=P(z)\fl$ & Section~\ref{sec:prelim}\\
+$\omega$, $\omega'$ & unit vectors in the plane compared with two lifts & Lemma~\ref{lem:segments}\\
+$\theta_i$ & gaps between consecutive directions & \eqref{eq:consecutive}\\
+$Q_i$ & points of $S^d$ whose steps are bounded by the gaps $\theta_i$ & Lemma~\ref{lem:flip}\\
+$a$ & angle between two directions in one step & Lemma~\ref{lem:edge}\\
+$\hat e$, $\zeta$, $\psi$ & $\hat e=y/|y|$; arc parameter; $\psi(\zeta)=P(z)\cdot P(\hat e\sin\zeta)$ & Lemma~\ref{lem:edge}\\
+$\lambda(a)$ & $-\log\cos a$, the price of a step of angle $a$ & Section~\ref{sec:prelim}\\
+$p_u$, $q_u$, $c_u$ & ends of $A_u=[-p_u,q_u]$ when $d=1$, and the chosen point & Remark~\ref{rem:dim1}\\
+$g$ & $g(y)=\arccos(e^{-y})$, the inverse of $\lambda$ & Section~\ref{sec:threshold}\\
+$\varphi_C$, $\Psi_n$, $C_n$ & $\varphi_C(t)=tg(C/t)$; $\Psi_n=\varphi_C(\ell)+\varphi_C(s)$; $\Psi_n(C_n)=2\pi$ & Section~\ref{sec:threshold}\\
+$\alpha$, $\beta$ & $\arccos(\eta_n^{1/\ell})$ and $\arccos(\eta_n^{1/s})$ & Section~\ref{sec:forced}\\
+$h_0$, $H$ & height of $z_*$; $H=-\log h_0$ & Section~\ref{sec:A}\\
+$\tau_i$, $\lambda_H$ & angles of the directions from $u_0$; truncated price & Section~\ref{sec:A}\\
+$R$, $L$, $\tau^*$, $C$ & prices of the two branches; balancing angle and common price & Section~\ref{sec:A}\\
+$x_R$, $x_L$ & the two parts of the closing gap & Section~\ref{sec:A}\\
+$h'$, $v$, $v'$, $\delta$ & new height, horizontal lengths and turn in one forced step & Lemma~\ref{lem:project}\\
+$k_L$, $k_R$, $a_L$, $a_R$ & numbers of steps and step angles of the two branches & Proposition~\ref{prop:twobranch}\\
+$D$ & closing gap & Proposition~\ref{prop:twobranch}\\
+$h_L$, $h_R$, $v_L$, $v_R$ & terminal heights and horizontal lengths & Proposition~\ref{prop:twobranch}\\
+$e^L_i$, $e^R_i$, $\rho$ & directions of the values; $\rho=e^L_{k_L}\cdot e^R_{k_R}$ & Proposition~\ref{prop:twobranch}\\
+$w^L_i$, $w^R_i$ & endpoints of the centred segments & Proposition~\ref{prop:twobranch}\\
+$x_0$, $x^L_i$, $x^R_i$ & the $n$ points on which every selection is forced & Proposition~\ref{prop:twobranch}\\
+$\Gamma$ & the curve of lifts on the whole circle & Proposition~\ref{prop:twobranch}\\
+$I(x)$, $V_i$, $c_i$, $M_i$ & reachable distances after one step from distance $x$; reachable set $V_i=[c_i,M_i]$ after $i$ steps & Lemma~\ref{lem:chain}\\
+$t$, $\gamma$ & $t=h_0/\eta_n$; $\gamma(x)=\arccos(t\cos x)$ & Section~\ref{sec:forced}\\
+$\Phi$, $K_\Phi$ & finite set of directions; tuples of values that are $1$-Lipschitz on $X_\Phi$ & Section~\ref{sec:arc}\\
+$\epsilon_i$, $\chi$, $J$ & signs of the planar turns, their signed sum, a turn with $|\chi-\pi|\le\delta_J$ & Lemma~\ref{lem:signs}\\
+$h^*$, $v^*$, $\xi$ & terminal height and length in the regular star; $\xi=|\chi-\pi|$ & Section~\ref{sec:plane}\\
+$t_L$, $t_R$ & rational parameters with $a=2\arctan t$ & Section~\ref{sec:cert}\\
+\bottomrule
+\end{longtable}
+}
+
+\begin{thebibliography}{99}
+\bibitem{BaierFarkhi2013} R.~Baier and E.~Farkhi, \emph{Regularity of set-valued maps and their selections through set
+differences. Part~1: Lipschitz continuity}, Serdica Math.\ J.\ \textbf{39} (2013), no.~3--4, 365--390.
+\bibitem{Chistyakov1998} V.~V.~Chistyakov, \emph{On the theory of set-valued maps of bounded variation of one real
+variable}, Sb.\ Math.\ \textbf{189} (1998), no.~5, 797--819.
+\bibitem{FeffermanShvartsman2018} C.~Fefferman and P.~Shvartsman, \emph{Sharp finiteness principles for Lipschitz
+selections}, Geom.\ Funct.\ Anal.\ \textbf{28} (2018), no.~6, 1641--1705; arXiv:1801.00325.
+\bibitem{Kirszbraun1934} M.~D.~Kirszbraun, \emph{\"Uber die zusammenziehende und Lipschitzsche Transformationen},
+Fund.\ Math.\ \textbf{22} (1934), 77--108.
+\bibitem{Shvartsman2022} P.~Shvartsman, \emph{On the core of a low dimensional set-valued mapping}, Rev.\ Mat.\
+Iberoam.\ \textbf{38} (2022), no.~6, 1867--1900; arXiv:2102.07609.
+\bibitem{Shvartsman2025} P.~Shvartsman, \emph{Efficient algorithms for Lipschitz selections of set-valued mappings in
+$\R^2$}, J.\ Approx.\ Theory \textbf{316} (2026), Paper No.~106277; long version: arXiv:2503.19094.
+\bibitem{Shvartsman2023} P.~Shvartsman, \emph{Existence criteria for Lipschitz selections of set-valued mappings in
+$\R^2$}, preprint, arXiv:2306.14042, 2023.
+\bibitem{PlanarStars} Y.~Shmalo, \emph{Lipschitz selections through a prescribed value on a star of four planar rays},
+2026, \url{https://github.com/yspennstate/lipschitz-selections-planar-stars/tree/v1.2}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}

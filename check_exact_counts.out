@@ -1,0 +1,5 @@
+b=0.99 n=6 rays=6 D=1.810728 (0<D<pi: True) lower test 1-b^2 - cos^n = +4.275e-03 | phi-pi=-2.26e-01 margin1 cosD-lo=+3.178e-01 margin2 hi-cosD=+1.215e+00
+b=0.8 n=19 rays=19 D=0.628319 (0<D<pi: True) lower test 1-b^2 - cos^n = +1.299e-02 | phi-pi=-2.34e-04 margin1 cosD-lo=+3.230e-02 margin2 hi-cosD=+1.910e-01
+b=0.5 n=68 rays=68 D=0.182140 (0<D<pi: True) lower test 1-b^2 - cos^n = +2.257e-03 | phi-pi=+3.84e-03 margin1 cosD-lo=+2.369e-03 margin2 hi-cosD=+1.654e-02
+b=0.25 n=305 rays=305 D=0.041067 (0<D<pi: True) lower test 1-b^2 - cos^n = +1.732e-04 | phi-pi=+2.35e-04 margin1 cosD-lo=+5.352e-05 margin2 hi-cosD=+8.431e-04
+b=0.1 n=1964 rays=1964 D=0.006395 (0<D<pi: True) lower test 1-b^2 - cos^n = +1.930e-07 | phi-pi=+5.18e-05 margin1 cosD-lo=+9.838e-06 margin2 hi-cosD=+2.045e-05

@@ -1,0 +1,20 @@
+== A. upper-bound control (max over gap sizes and splits of the terminal excess)
+n= 4 below B_n  b=0.9987944995  max excess -6.202e-04
+n= 4 above B_n  b=0.9987993148  max excess +6.206e-04
+n= 5 below B_n  b=0.9921409851  max excess -1.154e-03
+n= 5 above B_n  b=0.9921724822  max excess +1.155e-03
+n= 6 below B_n  b=0.9819667208  max excess -1.577e-03
+n= 6 above B_n  b=0.9820393682  max excess +1.578e-03
+n= 7 below B_n  b=0.9681812524  max excess -2.000e-03
+n= 7 above B_n  b=0.9683103519  max excess +2.000e-03
+n= 8 below B_n  b=0.9538598382  max excess -2.372e-03
+n= 8 above B_n  b=0.9540484665  max excess +2.372e-03
+n= 9 below B_n  b=0.9378968035  max excess -3.903e-02
+n= 9 above B_n  b=0.9381528932  max excess +2.751e-03
+n=10 below B_n  b=0.9225245640  max excess -3.106e-03
+n=10 above B_n  b=0.9228467777  max excess +3.102e-03
+== B. whole-disk field of the 3D witness
+n=4 b=0.99915784 antipodal -cos 0.999999999995  max |x(theta)| 0.999157836 (b=0.999157836)  max dH/dist over 200000 pairs 0.999999999988
+n=5 b=0.99450972 antipodal -cos 0.999999999997  max |x(theta)| 0.994509719 (b=0.994509719)  max dH/dist over 200000 pairs 0.999999998795
+n=6 b=0.98740214 antipodal -cos 0.999999999996  max |x(theta)| 0.987402144 (b=0.987402144)  max dH/dist over 200000 pairs 0.999999998946
+n=7 b=0.97777209 antipodal -cos 0.999999999999  max |x(theta)| 0.977772086 (b=0.977772086)  max dH/dist over 200000 pairs 0.999999998992
